@@ -1,29 +1,61 @@
-<div style="max-width: 940px; margin: 0 auto; border: 1px solid #e1e1e1; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); font-family: sans-serif;">
-    <div style="background: #000; color: #fff; padding: 20px; text-align: center;">
-        <h3 style="margin: 0; font-size: 1.5rem;">Instant Funding Portal 💵</h3>
-        <p style="margin: 5px 0 0; opacity: 0.8;">Check eligibility in under 60 seconds.</p>
-    </div>
-    <iframe
-        id="funding-tally-form"
-        src="about:blank"
-        loading="lazy"
-        width="100%"
-        height="1000"
-        frameborder="0"
-        marginheight="0"
-        marginwidth="0"
-        title="Funding for ANY Reason 💵">
-    </iframe>
-</div>
-
-<!-- Set iframe.src explicitly to prevent Tally's automatic forwarding of arbitrary page parameters. -->
-<script src="./attribution.js"></script>
-<script>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funding for ANY Reason | Moonshine Capital</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(12px, 3vw, 32px); background: #f6f5f2; color: #151515; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    main { max-width: 940px; margin: 0 auto; background: white; border: 1px solid #e3e1dc; border-radius: 14px; overflow: hidden; box-shadow: 0 7px 28px rgba(0,0,0,.07); }
+    header { padding: 22px clamp(16px, 4vw, 32px); background: #111; color: #fff; }
+    h1 { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.2; margin: 0; }
+    header p { font-size: .95rem; margin: 8px 0 0; color: #dedede; }
+    iframe { display: block; width: 100%; height: min(840px, 78dvh); min-height: 480px; border: 0; background: #fff; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 20px; border-top: 1px solid #e9e7e3; }
+    footer p { color: #555; margin: 0; font-size: .85rem; }
+    footer a { color: #9a4100; font-weight: 700; font-size: .88rem; text-underline-offset: 3px; }
+    footer a:focus-visible { outline: 3px solid #f58023; outline-offset: 4px; }
+    @media (max-width: 600px) {
+      body { padding: 0; background: white; }
+      main { border: 0; border-radius: 0; box-shadow: none; }
+      header { padding: 16px; }
+      iframe { height: 75dvh; min-height: 420px; }
+      footer { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Funding for ANY Reason 💵</h1>
+      <p>Complete the funding request below.</p>
+    </header>
+    <iframe id="funding-tally-form" src="about:blank" loading="lazy"
+      title="Funding for ANY Reason application form"
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <footer>
+      <p>Prefer a full-screen form?</p>
+      <a id="open-full-form" href="https://tally.so/r/w4R2Ad" target="_blank" rel="noopener noreferrer">Open full form</a>
+    </footer>
+  </main>
+  <!-- Do not include Tally's automatic embed loader: it auto-forwards arbitrary page query parameters. -->
+  <script src="./attribution.js"></script>
+  <script>
     (function () {
-        "use strict";
-        var frame = document.getElementById("funding-tally-form");
-        if (!frame || !window.FundingAttribution) return;
-        // The iframe URL is constructed only from allowlisted fields.
-        frame.src = window.FundingAttribution.buildEmbedUrl(window.location.href);
+      "use strict";
+      var frame = document.getElementById("funding-tally-form");
+      var open = document.getElementById("open-full-form");
+      if (!window.FundingAttribution || !frame || !open) return;
+      var url = window.FundingAttribution.buildEmbedUrl(window.location.href);
+      frame.src = url;
+      var full = new URL(url);
+      full.pathname = "/r/w4R2Ad";
+      ["alignLeft", "hideTitle", "transparentBackground", "dynamicHeight"].forEach(function (key) {
+        full.searchParams.delete(key);
+      });
+      open.href = full.toString();
     })();
-</script>
+  </script>
+</body>
+</html>
