@@ -1,0 +1,66 @@
+# Funding for ANY Reason
+
+A lightweight, static funding application widget for Moonshine Capital. It embeds the existing Tally application, forwards allowlisted referral/campaign parameters, and supports direct traffic as well as partner-distributed links.
+
+**[Live widget](https://funding-any-reason.vercel.app/)** · [Widget tasks](./TASKS.md) · [Master development roadmap](https://github.com/JFeimster/moonshine-capital-portal/blob/main/TASKS.md)
+
+## Architecture and ownership
+
+```text
+Partner Command Center (approved partner/destination registry)
+  → Distilled Go (studio redirect)
+  → Funding for ANY Reason (this repository)
+  → Tally w4R2Ad
+  → Moonshine Capital Portal (signed webhook and PCC verification)
+  → Notion Funding Leads (canonical operational state)
+  → operator review / future gated HubSpot handoff
+```
+
+Direct visitors can also use the widget without a referral. This repository owns the browser presentation and URL forwarding, not applicant persistence, partner identity, CRM synchronization or underwriting.
+
+| System | Responsibility |
+| --- | --- |
+| [Partner Command Center](https://github.com/JFeimster/partner-command-center) | Partner and studio-link ownership, approved destination policy |
+| [Distilled Go](https://github.com/JFeimster/distilled-go) | Partner tracking redirects and resolved slug forwarding |
+| [Moonshine Capital Portal](https://github.com/JFeimster/moonshine-capital-portal) | Signed intake, canonical normalization, server-side verification and Notion persistence |
+| [Tally](https://tally.so/r/w4R2Ad) | Applicant-facing form |
+
+## Repository layout
+
+- `index.html` — responsive static wrapper, iframe and full-screen form fallback.
+- `attribution.js` — shared browser-safe embed and full-form URL builders.
+- `tests/attribution.test.cjs` — Node regression tests.
+- `.github/workflows/verify-attribution.yml` — scoped attribution CI.
+
+## Attribution contract
+
+- Accept a studio slug of the form `p-` followed by 32 lowercase hexadecimal characters from `referral_code` or `ref`; forward it as `referral_code`. Duplicate keys and conflicting nonempty aliases are rejected.
+- Forward only unique, validated `utm_source`, `utm_medium`, `utm_campaign`, and `utm_content` values (up to 100 characters each).
+- Do not forward arbitrary query parameters, claimed partner IDs, session IDs or applicant contact fields as standalone parameters. Campaign values must not contain personal information or secrets.
+- Browser syntax validation is **not** partner ownership verification, proof of a visitor click or contact consent. The canonical portal verifies active link ownership server-side.
+- Construct the iframe URL explicitly rather than enabling Tally's automatic parameter-forwarding loader. The full-screen fallback uses the same allowlist.
+- No credentials or server-side environment variables belong in this static widget.
+
+## Local development
+
+Requires Node.js 22 for the same test environment used in CI. No package installation or framework build is necessary.
+
+```sh
+node --test tests/*.test.cjs
+```
+
+To preview locally, serve the repository root using a static HTTP server (for example, `python -m http.server 8080`), then open `http://localhost:8080/`. The iframe loads the existing live Tally form; do not submit it during layout testing.
+
+## Production baseline — December 15, 2026
+
+- Widget referral forwarding and full-screen fallback shipped in [PR #1](https://github.com/JFeimster/Funding-Any-Reason/pull/1).
+- The destination is approved in PCC, and Distilled Go forwards the resolved slug.
+- The live desktop redirect and widget load were verified. The original controlled submission established authenticated PCC attribution and canonical Notion persistence.
+- Portal fixes for the Notion reporting schema, tracking projection and single-selection dropdown normalization are deployed. The original test record was reconciled administratively; a fresh post-fix production submission and live replay test were not performed.
+- Automatic HubSpot dispatch remains disabled. Consent, classification, operator approval and request-safe deal binding are handled in the upstream roadmap.
+
+Known UX limitation: the current viewport-sized iframe leaves excess whitespace on short form steps and may require nested scrolling. Full mobile visual validation and improved sizing are outstanding.
+
+## Development priorities
+
+See [TASKS.md](./TASKS.md) for widget-owned work. Shared phases, backend acceptance criteria and CRM rollout decisions live in the [portal master checklist](https://github.com/JFeimster/moonshine-capital-portal/blob/main/TASKS.md). Preserve the existing attribution contract and avoid duplicate forms, webhooks, registries or CRM pipelines. No additional live test submissions or CRM writes without explicit authorization.

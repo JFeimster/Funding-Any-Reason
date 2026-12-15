@@ -1,0 +1,46 @@
+# Widget development checklist
+
+Baseline: December 15, 2026. This is the widget-specific companion to the [canonical portal roadmap](https://github.com/JFeimster/moonshine-capital-portal/blob/main/TASKS.md), not a replacement for it. See [README](./README.md).
+
+## Delivered
+
+- [x] Static Tally widget deployed on Vercel.
+- [x] Allowlisted studio referral and campaign forwarding.
+- [x] Responsive wrapper and attributed full-screen fallback.
+- [x] Automated URL-builder regression tests and CI.
+- [x] PCC destination approval and live Distilled Go redirect validation.
+- [x] Original production submission demonstrated partner verification and Notion persistence through the canonical portal.
+
+The original test record was corrected administratively after backend fixes. No fresh controlled production submission or live replay test was performed after the correction.
+
+## Phase 4 — Consent and classification coordination (High)
+
+- [ ] Coordinate approved consent/classification form changes with the portal's canonical normalization contract.
+- [ ] Verify embedded and full-screen paths expose the same required fields and instructions, without manufacturing consent from browser parameters.
+- [ ] Confirm any completion/next-step messaging accurately reflects actual review and consent behavior.
+
+## Phase 6 — Widget UX (Medium)
+
+- [ ] Remove excessive whitespace on short form steps and improve sizing on long steps.
+- [ ] Improve mobile and desktop form navigation, keyboard access and full-screen fallback visibility.
+- [ ] Evaluate safe resize behavior without restoring arbitrary URL parameter forwarding; validate trusted message origin/source if using iframe messages.
+- [ ] Preserve direct traffic, approved-format referral handling, campaign parameters and existing form destination.
+- [ ] Add regression coverage for any changed URL or resize behavior; check desktop and mobile layouts without submitting an application.
+
+## Phase 7 — Partner distribution (Medium)
+
+- [ ] Coordinate reuse of the existing approved widget in PCC Affiliate Link Studio and broker profiles.
+- [ ] Verify direct and partner-distributed entry points preserve the same sanitized attribution contract.
+- [ ] Document reusable link/embed guidance without creating another registry or partner identity system.
+
+## Phase 8 — Attribution and conversion measurement (Medium)
+
+- [ ] Define widget measurement requirements with PCC and the portal; distinguish redirect requests, verified ownership and submitted/funded outcomes.
+- [ ] Preserve privacy and avoid exposing applicant information in URLs or client-side analytics.
+- [ ] Validate any agreed widget events against the existing reporting contract.
+
+## Dependencies / out of scope
+
+Phase 5 (request-safe HubSpot synchronization), canonical lead persistence, server-side partner verification and shared reporting aggregation are owned by the portal/PCC, not this widget. Track them in the [master checklist](https://github.com/JFeimster/moonshine-capital-portal/blob/main/TASKS.md).
+
+Do not enable CRM dispatch, create new production applications, or change live form/webhook configuration as part of a widget-only patch. Mark tasks complete only with evidence.
