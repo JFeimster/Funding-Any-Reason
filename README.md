@@ -61,8 +61,17 @@ To preview locally, serve the repository root using a static HTTP server (for ex
 - Portal fixes for the Notion reporting schema, tracking projection and single-selection dropdown normalization are deployed. The original test record was reconciled administratively; a fresh post-fix production submission and live replay test were not performed.
 - Automatic HubSpot dispatch remains disabled. Consent, classification, operator approval and request-safe deal binding are handled in the upstream roadmap.
 
-Known UX limitation: the current viewport-sized iframe leaves excess whitespace on short form steps and may require nested scrolling. Full mobile visual validation and improved sizing are outstanding.
+PR #2 added a compact responsive wrapper and guarded resize receiver. Real Tally resize compatibility and full desktop/mobile visual validation remain outstanding.
 
 ## Development priorities
 
 See [TASKS.md](./TASKS.md) for widget-owned work. Shared phases, backend acceptance criteria and CRM rollout decisions live in the [portal master checklist](https://github.com/JFeimster/moonshine-capital-portal/blob/main/TASKS.md). Preserve the existing attribution contract and avoid duplicate forms, webhooks, registries or CRM pipelines. No additional live test submissions or CRM writes without explicit authorization.
+
+## Published campaign media
+
+- [Landscape commercial](https://youtu.be/iWW-BG0VmCI) — `commercial-v03.mp4`, 45 seconds.
+- [Vertical Short](https://youtube.com/shorts/3pMWDB2vFnc) — `short-v02.mp4`, 45 seconds.
+- [Publishing metadata and asset locations](marketing/youtube-metadata.md).
+- [Timed Short captions](marketing/captions/short-v02.srt).
+
+Both videos were published December 15, 2026. Keep video masters, voiceover audio, raw captures and private intake records in the local production archive, not this static deployment repository. Public traffic should use the live widget; partner traffic uses approved tracked links. Publication is user-confirmed; independent playback and live caption QA remain outstanding.

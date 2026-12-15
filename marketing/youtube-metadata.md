@@ -1,45 +1,64 @@
-# Funding for ANY Reason — YouTube Metadata
+# Funding for ANY Reason — YouTube release metadata
 
-## Recommended title
-Need Funding? Explore Your Options | Moonshine Capital
+Published December 15, 2026 (user-confirmed).
 
-## Alternate titles
-- Funding for ANY Reason? Start Here
-- Business, Real Estate or Personal Funding? Start Here
-- Different Reasons. Different Funding Options.
+| Asset | Landscape | Short |
+| --- | --- | --- |
+| Title | Funding for ANY Reason \| Explore Your Options | Need Funding? Whatever the Reason. |
+| URL | https://youtu.be/iWW-BG0VmCI | https://youtube.com/shorts/3pMWDB2vFnc |
+| Master | commercial-v03.mp4 | short-v02.mp4 |
+| Format | 1920 × 1080, 45 sec | 1080 × 1920, 45 sec |
+| Thumbnail | thumbnail-v01.png | thumbnail-short-v01.png |
+| Notion record | https://myfunding.notion.site/funding-for-any-reason | https://app.notion.com/p/4374bc1bd63c8157a8c8dd1634530f35 |
 
-## Video description (copy/paste)
-Need funding to start or grow a business, purchase equipment, invest in real estate, or manage a personal expense? Different goals call for different financing options.
+## Conversion routing
 
-Moonshine Capital helps you explore potential funding paths based on your situation. Start by sharing how much you're looking for and what you want to accomplish.
+Public landing page: https://funding-any-reason.vercel.app/
 
-💵 **START YOUR FUNDING REQUEST:**
-https://tally.so/r/w4R2Ad?utm_source=youtube&utm_medium=video&utm_campaign=funding_any_reason&utm_content=commercial_v02
+Landscape description CTA (recommended tracked variant):
+https://funding-any-reason.vercel.app/?utm_source=youtube&utm_medium=video&utm_campaign=funding_any_reason&utm_content=commercial_v03
 
-Whether you're planning your next move or navigating an unexpected expense, one request is a place to start. Available options, terms, qualifications and timelines depend on your circumstances and the funding provider.
+Shorts description and comments: use channel profile link and related landscape video, not non-clickable external URLs. Verify the related video and profile link in Studio; no claim that they have already been configured.
 
-**About Moonshine Capital**
-Learn more: https://www.distilledfunding.com/
+Partner distribution: use approved PCC/Link Studio tracked destinations rather than generic campaign links.
 
-#BusinessFunding #FundingOptions #MoonshineCapital
+## Short description (approved working copy)
 
-## Tags (comma-separated)
-funding for any reason, Moonshine Capital, funding options, business funding, small business financing, startup funding, working capital, equipment financing, real estate funding, personal funding options, business capital, financing options, funding request, alternative financing, Distilled Funding
+Need funding for your business, startup, real estate investment, or personal expenses?
 
-## Pinned comment
-Big plans or unexpected expenses? Start with your funding amount and goals here: https://tally.so/r/w4R2Ad?utm_source=youtube&utm_medium=video&utm_campaign=funding_any_reason&utm_content=pinned_comment
+Big plans. Small plans. Unexpected expenses. Whatever the reason, Moonshine Capital helps you explore potential financing options.
 
-Funding options are subject to eligibility and provider review. What are you looking to fund?
+💰 READY TO EXPLORE YOUR OPTIONS?
 
-## Thumbnail
-`thumbnail-v01.png`
+Visit the Funding for ANY Reason link on our channel profile to get started.
 
-Recommended thumbnail text: **FUNDING FOR ANY REASON**
+▶️ Watch our related video for more information.
 
-## Upload settings and release notes
-- Format: landscape commercial (16:9); `commercial-v02.mp4` is the current review/master candidate.
-- Playlist: select an existing appropriate Moonshine Capital TV playlist; do not create one solely for this video.
-- Audience: general adult financing audience; verify the upload's audience setting in YouTube Studio.
-- Add the funding form as the primary description CTA. On YouTube Shorts, external links in descriptions/comments may not be clickable; use a related video or channel profile link instead.
-- Replace the direct CTA URL with an approved partner-attributed link only for partner-specific distributions. Do not hardcode partner IDs into the public channel upload.
-- Publish only after the landing/form destination and campaign tracking are confirmed in the integration thread.
+Subscribe to Moonshine Capital TV for business funding insights, alternative financing, and practical capital-access resources.
+
+Financing availability, eligibility, rates, and terms vary by provider. Submission does not guarantee approval or funding.
+
+#FundingForAnyReason #BusinessFunding #Shorts
+
+## Short tags
+
+funding for any reason, need funding, moonshine capital, distilled funding, business funding, small business loans, startup funding, personal funding, real estate financing, equipment financing, working capital, alternative business funding, funding options, business capital, startup financing, access to capital, money for business, business growth
+
+## Suggested pinned comment
+
+What's your reason for needing funding? Business growth, starting something new, real estate, equipment or inventory, or personal expenses? Visit the funding link on our channel profile to explore options. Eligibility and terms vary; approval isn't guaranteed.
+
+## Playlists
+
+- Apply for Funding | How to Apply & Get Started
+- Start Here | Business Funding, Loan Brokering, AI & Acquisitions
+
+## Captions and archive
+
+- [Timed captions](captions/short-v02.srt) — local Whisper output, preserved verbatim; review against audio.
+- Local archive: `Moonshine Capital/Forms/Funding for Any Reason/03. Video Production/Exports/` (Landscape and Vertical).
+- Local timed TXT: `short-v02-timed.txt`.
+- Master MP4s and narration remain local. Do not commit production exports.
+- Live metadata, playback, caption acceptance and related-video settings have not been independently verified.
+
+Financing availability, terms and eligibility vary by provider. Do not promise approval, rates or speed. Disclose material referral compensation where applicable.

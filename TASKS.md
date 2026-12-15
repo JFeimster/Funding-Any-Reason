@@ -13,6 +13,14 @@ Baseline: December 15, 2026. This is the widget-specific companion to the [canon
 
 The original test record was corrected administratively after backend fixes. No fresh controlled production submission or live replay test was performed after the correction.
 
+## Campaign release — December 15, 2026
+
+- [x] Publish landscape commercial (`iWW-BG0VmCI`).
+- [x] Publish vertical Short (`3pMWDB2vFnc`).
+- [x] Generate local timed captions from the Short using Whisper.
+- [ ] Verify live captions, related-video link and channel profile CTA in YouTube Studio.
+- [ ] Complete partner distribution validation before broad rollout.
+
 ## Phase 4 — Consent and classification coordination (High)
 
 - [ ] Coordinate approved consent/classification form changes with the portal's canonical normalization contract.

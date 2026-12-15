@@ -1,0 +1,14 @@
+# Local dependencies, environments and production outputs
+node_modules/
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.mp4
+*.webm
+*.mp3
+*.wav
+*.zip
+Thumbs.db
+.DS_Store

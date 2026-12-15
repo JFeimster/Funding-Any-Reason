@@ -40,9 +40,9 @@ Different reasons. Different funding options. One place to start.
 Tell us what you're looking to fund: [YOUR TRACKED FUNDING LINK]
 
 ## Partner asset kit
-- Landscape commercial: `commercial-v02.mp4` (current version)
-- Vertical Short: `short-v01.mp4` (planned)
-- Thumbnail: `thumbnail-v01.png`
+- Landscape commercial: `commercial-v03.mp4` — published: https://youtu.be/iWW-BG0VmCI
+- Vertical Short: `short-v02.mp4` — published: https://youtube.com/shorts/3pMWDB2vFnc
+- Thumbnails: `thumbnail-v01.png` (landscape), `thumbnail-short-v01.png` (vertical)
 - Official brand marks: use supplied Moonshine Capital artwork, not a generated substitute when creating future assets.
 - Per-partner campaign link: generated through Partner Command Center's existing Link Studio.
 
