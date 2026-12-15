@@ -1,3 +1,5 @@
+<img width="1774" height="887" alt="social-preview-v01" src="https://github.com/user-attachments/assets/bce6e34d-84a1-4d0b-be3f-166c0b66beb5" />
+
 # Funding for ANY Reason
 
 A lightweight, static funding application widget for Moonshine Capital. It embeds the existing Tally application, forwards allowlisted referral/campaign parameters, and supports direct traffic as well as partner-distributed links.
