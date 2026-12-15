@@ -96,3 +96,20 @@ Do not enable CRM dispatch, create new production applications, or change live f
 - [x] Expand CI coverage, add mocked browser regression checks, narrow viewport safeguards and no-JS fallback.
 - [ ] Verify workflow and production release.
 - [ ] Actual Tally resize, partner-specific third-party embed, analytics enablement and root cutover remain open.
+
+## Batch 07 — Live acceptance and final cutover (December 15, 2026)
+
+- [x] Verify live root, branded application, standalone embed, and marketing routes against production.
+- [x] Advance canonical Tally form `w4R2Ad` across multiple pages with synthetic non-identifying answers, stop before submission, and capture message names/payload keys only. See `docs/APPLICATION_UX.md`.
+- [x] Confirm protocol mismatch (`Tally.FormHeight` vs official iframe-resizer runtime) and repair the guarded receiver to load Tally's official runtime for the exact canonical direct iframe.
+- [x] Retain canonical URL builder, form, full-screen fallback, sanitized attribution forwarding, and CSS fallback. Add root/embed keyboard skip links.
+- [x] Inspect active PCC links, latest registry approval/verification, and Distilled Go destination rewriting without modifying external records. A tracked redirect was not fired because the resolver increments the production redirect counter.
+- [x] Keep root routed to the legacy application; no root alias/cutover because the approved destination's registry record is not a referral candidate and existing tracked partner traffic targets the root. Keep campaign at `/explore/`.
+- [x] Verify canonical routes, sitemap, and robots metadata. Keep `/explore/`, `/options/`, `/partners/` in sitemap; keep `/apply/` and `/embed/` utility/noindex.
+- [x] Inspect analytics configuration and source; no external collector or paid service was enabled.
+- [x] Run unit suite (35/35) and Chromium browser regression (passed; simulated Tally/media). Live manual semantic accessibility and browser timing evidence are in `docs/PRODUCTION_READINESS.md`.
+- [ ] Complete an automated Lighthouse/Core Web Vitals and formal accessibility audit; these tools were not available in the live browser path.
+- [ ] Verify cross-origin parent embedding with attribution stripping after production cutover.
+- [ ] Record main commit, existing GitHub Actions run, Vercel production deployment, and post-deploy checks here.
+
+No live application was submitted. No external records, form settings, analytics service, partner identity, deployment, or intake infrastructure changed.

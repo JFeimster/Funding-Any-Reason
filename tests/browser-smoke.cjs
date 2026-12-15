@@ -1,2 +1,98 @@
-const {chromium}=require('playwright');const assert=require('node:assert/strict');const {spawn}=require('node:child_process');
-(async()=>{const server=spawn('python3',['-m','http.server','18765','--bind','127.0.0.1'],{stdio:'ignore'});let browser;try{const base='http://127.0.0.1:18765';for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,200));}browser=await chromium.launch({headless:true});const context=await browser.newContext();await context.route('https://tally.so/**',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Mock form</title><script>window.addEventListener("message",e=>{if(e.data==="grow"||e.data==="shrink")parent.postMessage(JSON.stringify({event:"Tally.FormHeight",payload:{formId:"w4R2Ad",height:e.data==="grow"?900:220}}),"*")});</script><p>Mock only; no submission.</p>'}));await context.route('https://www.youtube-nocookie.com/**',route=>route.fulfill({contentType:'text/html',body:'<title>Mock video</title>'}));const page=await context.newPage();for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});for(const path of ['/explore/','/options/','/partners/','/apply/','/embed/','/']){const response=await page.goto(base+path);assert.equal(response.status(),200,path);assert.ok(await page.locator('h1').count(),path);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' horizontal overflow at '+width);}}const slug='p-'+'a'.repeat(32);await page.goto(base+'/explore/?ref='+slug+'&utm_source=News&email=private');await page.locator('.hero .actions a').first().click();assert.equal(new URL(page.url()).pathname,'/apply/');const frame=page.locator('#funding-tally-form');await frame.waitFor();await page.waitForFunction(()=>document.querySelector('iframe').src.includes('tally.so/embed/'));const src=new URL(await frame.getAttribute('src'));assert.equal(src.searchParams.get('referral_code'),slug);assert.equal(src.searchParams.has('email'),false);await page.evaluate(()=>document.querySelector('iframe').contentWindow.postMessage('grow','https://tally.so'));await page.waitForFunction(()=>document.querySelector('iframe').style.height==='900px');await page.evaluate(()=>document.querySelector('iframe').contentWindow.postMessage('shrink','https://tally.so'));await page.waitForFunction(()=>document.querySelector('iframe').style.height==='220px');await page.goto(base+'/options/');await page.locator('[data-filter="Business"]').click();assert.equal(await page.locator('.option-card:visible').count(),2);await page.goto(base+'/explore/');await page.locator('#play-video').click();assert.ok(await page.locator('#video iframe').count());await page.goto(base+'/partners/');assert.ok(await page.locator('#embed-code').inputValue());console.log('Browser smoke passed; Tally and video are simulated, not live acceptance.');}finally{if(browser)await browser.close();server.kill();}})().catch(e=>{console.error(e);process.exitCode=1;});
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { createServer } = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const contentTypes = {
+  '.css': 'text/css', '.html': 'text/html', '.js': 'application/javascript',
+  '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml',
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'
+};
+
+const server = createServer((request, response) => {
+  try {
+    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    let filename = path.resolve(root, '.' + pathname);
+    if (filename !== root && !filename.startsWith(root + path.sep)) {
+      response.writeHead(403).end();
+      return;
+    }
+    if (fs.existsSync(filename) && fs.statSync(filename).isDirectory()) filename = path.join(filename, 'index.html');
+    if (!fs.existsSync(filename) || !fs.statSync(filename).isFile()) {
+      response.writeHead(404).end('Not found');
+      return;
+    }
+    response.writeHead(200, { 'Content-Type': contentTypes[path.extname(filename)] || 'application/octet-stream' });
+    fs.createReadStream(filename).pipe(response);
+  } catch {
+    response.writeHead(400).end('Bad request');
+  }
+});
+
+(async () => {
+  let browser;
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const base = `http://127.0.0.1:${server.address().port}`;
+    browser = await chromium.launch({ headless: true });
+    const context = await browser.newContext();
+
+    // Simulate only the published Tally loader and form; never submit an application.
+    await context.route('https://tally.so/**', route => route.fulfill({
+      contentType: 'text/html',
+      body: '<!doctype html><title>Mock form</title><p>Mock only; no submission.</p>'
+    }));
+    await context.route('https://tally.so/widgets/embed.js', route => route.fulfill({
+      contentType: 'application/javascript',
+      body: `(() => { const init = () => document.querySelectorAll('iframe:not([data-tally-src])').forEach(frame => { if (frame.src.startsWith('https://tally.so/embed/') && frame.src.includes('dynamicHeight=1')) { frame.dataset.tallyEmbedWidgetInitialized='1'; frame.style.height='500px'; } }); window.Tally={loadEmbeds:init}; init(); })();`
+    }));
+    await context.route('https://www.youtube-nocookie.com/**', route => route.fulfill({
+      contentType: 'text/html', body: '<!doctype html><title>Mock video</title>'
+    }));
+
+    const page = await context.newPage();
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const route of ['/explore/', '/options/', '/partners/', '/apply/', '/embed/', '/']) {
+        const response = await page.goto(base + route);
+        assert.equal(response.status(), 200, route);
+        assert.ok(await page.locator('h1').count(), route);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' horizontal overflow at ' + width);
+      }
+    }
+
+    const slug = 'p-' + 'a'.repeat(32);
+    await page.goto(base + '/explore/?ref=' + slug + '&utm_source=News&email=private');
+    await page.locator('.hero .actions a').first().click();
+    assert.equal(new URL(page.url()).pathname, '/apply/');
+    const frame = page.locator('#funding-tally-form');
+    await page.waitForFunction(() => document.querySelector('iframe')?.dataset.resizeState === 'dynamic');
+    const src = new URL(await frame.getAttribute('src'));
+    assert.equal(src.searchParams.get('referral_code'), slug);
+    assert.equal(src.searchParams.get('utm_source'), 'News');
+    assert.equal(src.searchParams.has('email'), false);
+    assert.equal(await frame.getAttribute('data-tally-src'), null);
+    assert.equal(await frame.getAttribute('title'), 'Funding for ANY Reason application form');
+
+    await page.goto(base + '/');
+    assert.equal(await page.locator('.skip-link').innerText(), 'Skip to application form');
+
+    await page.goto(base + '/options/');
+    await page.locator('[data-filter="Business"]').click();
+    assert.equal(await page.locator('.option-card:visible').count(), 2);
+    await page.goto(base + '/explore/');
+    await page.locator('#play-video').click();
+    assert.ok(await page.locator('#video iframe').count());
+    await page.goto(base + '/partners/');
+    assert.ok(await page.locator('#embed-code').inputValue());
+    console.log('Browser smoke passed; Tally and video are simulated, not live acceptance.');
+  } finally {
+    if (browser) await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

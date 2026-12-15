@@ -19,6 +19,8 @@
     footer { padding:10px 16px; border-top:1px solid #e9e7e3; font-size:.8rem; color:#555; }
     footer p { margin:0; }
     footer a { color:#9a4100; }
+    .skip-link { position:absolute; z-index:10; top:8px; left:8px; padding:10px 14px; background:#fff; color:#111; transform:translateY(-160%); }
+    .skip-link:focus { transform:translateY(0); }
     @media (max-width:600px) {
       body { padding:0; background:white; }
       main { border:0; border-radius:0; box-shadow:none; }
@@ -36,6 +38,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#funding-tally-form">Skip to application form</a>
   <main>
     <header>
       <div class="identity"><img src="./assets/branding/funding-any-reason-icon.png" width="36" height="36" alt=""><div><h1>Funding for ANY Reason</h1><p>Complete your funding request.</p></div></div>
@@ -43,10 +46,10 @@
     </header>
     <iframe id="funding-tally-form" src="about:blank" loading="eager"
       title="Funding for ANY Reason application form"
-      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
     <footer><p>Having trouble with the embedded form? <a id="footer-full-form" href="https://tally.so/r/w4R2Ad" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p></footer>
   </main>
-  <!-- Do not include Tally's automatic embed loader: it auto-forwards arbitrary page query parameters. -->
+  <!-- A direct, sanitized src lets Tally's runtime resize without automatic query forwarding. -->
   <script src="./attribution.js"></script>
   <script src="./embed-resize.js"></script>
   <script>
@@ -59,11 +62,8 @@
       var full = window.FundingAttribution.buildFullFormUrl(window.location.href);
       open.href = full;
       document.getElementById("footer-full-form").href = full;
-      if (window.FundingEmbedResize) window.addEventListener("message", function (event) {
-        var height = window.FundingEmbedResize.readHeight(event, frame.contentWindow, "w4R2Ad");
-        if (height !== null) frame.style.height = height + "px";
-      });
       frame.src = url;
+      if (window.FundingEmbedResize) window.FundingEmbedResize.initialize(frame, "w4R2Ad");
     })();
   </script>
 </body>
