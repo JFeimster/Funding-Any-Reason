@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { buildEmbedUrl, verifiedShapeSlug } = require('../attribution.js');
+const { buildEmbedUrl, buildFullFormUrl, verifiedShapeSlug } = require('../attribution.js');
 
 const slug = 'p-' + 'a'.repeat(32);
 const query = (page) => new URL(buildEmbedUrl(page)).searchParams;
@@ -58,4 +58,15 @@ test('unapproved link claims never become canonical partner IDs', () => {
   const params = query(base + '?partner_id=anyone&referral_code=plain-code');
   assert.equal(params.has('partner_id'), false);
   assert.equal(params.has('referral_code'), false);
+});
+
+test('full-screen form fallback retains only sanitized attribution', () => {
+  const url = new URL(buildFullFormUrl(base + '?ref=' + slug + '&utm_source=Partner+News&email=private%40example.com&partner_id=forged'));
+  assert.equal(url.origin, 'https://tally.so');
+  assert.equal(url.pathname, '/r/w4R2Ad');
+  assert.equal(url.searchParams.get('referral_code'), slug);
+  assert.equal(url.searchParams.get('utm_source'), 'Partner News');
+  for (const key of ['email', 'partner_id', 'ref', 'alignLeft', 'dynamicHeight']) {
+    assert.equal(url.searchParams.has(key), false, key + ' leaked');
+  }
 });
