@@ -22,6 +22,20 @@
       "sha256": "605ccdabd1cb4fbaa240744508cff8064d4201ab0851f9db36edab79b1ec3707",
       "gitBlob": "ba2114b0106a001279903f059a365968d71c6244",
       "bytes": 54654
+    },
+    {
+      "path": "funding-reference.webp",
+      "source": "assets/funding-reference.webp",
+      "sha256": "86e266c4bc12b780352e00069e4ad2d657d60ff0881a82d865b02f936490b25c",
+      "gitBlob": "b803d09d979dee15ff23907e869d45bdf7e5920b",
+      "bytes": 164876
+    },
+    {
+      "path": "editorial.webp",
+      "source": "assets/editorial.webp",
+      "sha256": "863c72a8bf2178fc370b1546b3b82d95e22e0dc46605104c48b45008f39d2879",
+      "gitBlob": "86e8e67cefe3b386179a322466f6078f7be88cbf",
+      "bytes": 138602
     }
   ]
 }

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "scope": "Funding for ANY Reason campaign media; presentation only",
+  "partnerPolicy": "Use actual PCC-approved tracked link; no fabricated referral identifiers.",
+  "items": [
+    {
+      "id": "flagship",
+      "type": "video",
+      "title": "Funding for ANY Reason | Explore Your Options",
+      "url": "https://youtu.be/iWW-BG0VmCI",
+      "thumbnail": "/assets/thumbnails/thumbnail-v01.png",
+      "durationSeconds": 45,
+      "format": "16:9",
+      "placements": [
+        "/explore/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "short",
+      "type": "video",
+      "title": "Need Funding? Whatever the Reason.",
+      "url": "https://youtube.com/shorts/3pMWDB2vFnc",
+      "thumbnail": "/assets/thumbnails/thumbnail-short-v01.png",
+      "durationSeconds": 45,
+      "format": "9:16",
+      "placements": [
+        "/explore/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "social-promo",
+      "type": "image",
+      "path": "/assets/social/social-promo-v01.png",
+      "placements": [
+        "/partners/"
+      ]
+    },
+    {
+      "id": "funding-overview",
+      "type": "image",
+      "path": "/assets/capital-signal/funding-reference.webp",
+      "placements": [
+        "/options/"
+      ],
+      "note": "Business overview only; not a personalized offer. Published property financing range reference: https://www.distilledfunding.com/realestate"
+    },
+    {
+      "id": "founder-editorial",
+      "type": "image",
+      "path": "/assets/capital-signal/editorial.webp",
+      "placements": [
+        "/partners/"
+      ]
+    },
+    {
+      "id": "company-cover",
+      "type": "image",
+      "path": "/assets/capital-signal/cover-reference.webp",
+      "placements": [
+        "/explore/"
+      ]
+    }
+  ],
+  "copySources": [
+    "marketing/partner-copy.md",
+    "marketing/social-copy.md",
+    "marketing/social-platform-copy.md",
+    "marketing/youtube-metadata.md"
+  ]
+}

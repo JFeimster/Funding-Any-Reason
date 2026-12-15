@@ -91,3 +91,7 @@ Flagship film now occupies the /explore/ hero; primary CTA opens /apply/. Fundin
 ## Batch 03 — Partner acquisition
 
 /partners/ connects to existing PCC enrollment and Link Studio, shares campaign media and supplies a generic embed example. See [embed guide](docs/EMBED_GUIDE.md). No new partner registry or signup form.
+
+## Batch 04 — Campaign media
+
+Page-specific canonical artwork, eight category icons, partner media library and reusable promotional copy. See [campaign media guide](docs/CAMPAIGN_MEDIA.md) and data/campaign-assets.json. No new media generation or external publication.

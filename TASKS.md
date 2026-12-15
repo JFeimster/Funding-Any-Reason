@@ -77,3 +77,9 @@ Do not enable CRM dispatch, create new production applications, or change live f
 
 - [x] Partner page, PCC links, generic embed copy and campaign assets.
 - [ ] Verify production rendering, authenticated Link Studio flow and approved partner-specific embed distribution before broad rollout.
+
+## Batch 04
+
+- [x] Source: page-specific imagery, category visuals, partner media library, campaign copy and asset registry.
+- [ ] Confirm production rendering and download/playback behavior.
+- [ ] Dedicated text-free photographic funding category artwork when approved.
