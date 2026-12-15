@@ -83,3 +83,10 @@ Do not enable CRM dispatch, create new production applications, or change live f
 - [x] Source: page-specific imagery, category visuals, partner media library, campaign copy and asset registry.
 - [ ] Confirm production rendering and download/playback behavior.
 - [ ] Dedicated text-free photographic funding category artwork when approved.
+
+## Batch 05
+
+- [x] SEO metadata, structured data, sitemap, robots and local-only measurement contract.
+- [ ] Verify deployed metadata and CI.
+- [ ] Confirm existing Vercel analytics enablement, usage budget and privacy configuration before connecting events to a provider.
+- [ ] Validate real form start signal and canonical reporting reconciliation; no live submissions.

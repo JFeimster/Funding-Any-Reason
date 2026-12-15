@@ -95,3 +95,7 @@ Flagship film now occupies the /explore/ hero; primary CTA opens /apply/. Fundin
 ## Batch 04 — Campaign media
 
 Page-specific canonical artwork, eight category icons, partner media library and reusable promotional copy. See [campaign media guide](docs/CAMPAIGN_MEDIA.md) and data/campaign-assets.json. No new media generation or external publication.
+
+## Batch 05 — SEO and measurement
+
+Marketing sitemap and per-page social metadata, WebPage structured data and local-only allowlisted browser measurement events. See [measurement contract](docs/MEASUREMENT_CONTRACT.md). No provider collection activated; root widget remains unchanged.
