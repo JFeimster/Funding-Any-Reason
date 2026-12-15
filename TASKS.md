@@ -22,10 +22,11 @@ The original test record was corrected administratively after backend fixes. No 
 ## Phase 6 — Widget UX (Medium)
 
 - [ ] Remove excessive whitespace on short form steps and improve sizing on long steps.
-- [ ] Improve mobile and desktop form navigation, keyboard access and full-screen fallback visibility.
-- [ ] Evaluate safe resize behavior without restoring arbitrary URL parameter forwarding; validate trusted message origin/source if using iframe messages.
-- [ ] Preserve direct traffic, approved-format referral handling, campaign parameters and existing form destination.
-- [ ] Add regression coverage for any changed URL or resize behavior; check desktop and mobile layouts without submitting an application.
+- [x] Implement compact responsive wrapper, visible header fallback and keyboard focus states (browser layout validation pending).
+- [x] Implement bounded origin/source/form-ID resize receiver with CSS fallback. Real Tally message compatibility still requires browser validation.
+- [x] Preserve the existing URL builder and form destination; both fallback links use the sanitized URL.
+- [x] Add resize receiver regression tests (CI pending at PR creation).
+- [ ] Verify actual Tally resize protocol and desktop/mobile layouts without submitting an application.
 
 ## Phase 7 — Partner distribution (Medium)
 
