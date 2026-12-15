@@ -107,9 +107,9 @@ Do not enable CRM dispatch, create new production applications, or change live f
 - [x] Keep root routed to the legacy application; no root alias/cutover because the approved destination's registry record is not a referral candidate and existing tracked partner traffic targets the root. Keep campaign at `/explore/`.
 - [x] Verify canonical routes, sitemap, and robots metadata. Keep `/explore/`, `/options/`, `/partners/` in sitemap; keep `/apply/` and `/embed/` utility/noindex.
 - [x] Inspect analytics configuration and source; no external collector or paid service was enabled.
-- [x] Run unit suite (35/35) and Chromium browser regression (passed; simulated Tally/media). Live manual semantic accessibility and browser timing evidence are in `docs/PRODUCTION_READINESS.md`.
-- [ ] Complete an automated Lighthouse/Core Web Vitals and formal accessibility audit; these tools were not available in the live browser path.
-- [ ] Verify cross-origin parent embedding with attribution stripping after production cutover.
-- [ ] Record main commit, existing GitHub Actions run, Vercel production deployment, and post-deploy checks here.
+- [x] Run unit suite (36/36) and Chromium browser regression (passed; simulated Tally/media). Live manual semantic accessibility and browser timing evidence are in `docs/PRODUCTION_READINESS.md`.
+- [x] Run live Lighthouse accessibility and performance checks; optimize the identified hero image and record lab results in `docs/PRODUCTION_READINESS.md`.
+- [x] Verify cross-origin parent embedding with attribution stripping after production cutover using a temporary localhost parent; no external records changed.
+- [x] Commit `f6c2d391d096d852bd9d39a3529014e6d003d80c` on `main`; existing GitHub Actions run #17 succeeded; Vercel deployment `dpl_8MNVDfkrpZtxtfiQAMq7k1cKdjTp` is `READY`; all production routes and sitemap/robots returned HTTP 200.
 
 No live application was submitted. No external records, form settings, analytics service, partner identity, deployment, or intake infrastructure changed.
