@@ -49,12 +49,7 @@
       if (!window.FundingAttribution || !frame || !open) return;
       var url = window.FundingAttribution.buildEmbedUrl(window.location.href);
       frame.src = url;
-      var full = new URL(url);
-      full.pathname = "/r/w4R2Ad";
-      ["alignLeft", "hideTitle", "transparentBackground", "dynamicHeight"].forEach(function (key) {
-        full.searchParams.delete(key);
-      });
-      open.href = full.toString();
+      open.href = window.FundingAttribution.buildFullFormUrl(window.location.href);
     })();
   </script>
 </body>
