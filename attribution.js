@@ -43,5 +43,14 @@
     return embed.toString();
   }
 
-  return { buildEmbedUrl, verifiedShapeSlug };
+  function buildFullFormUrl(pageUrl) {
+    const url = new URL(buildEmbedUrl(pageUrl));
+    url.pathname = "/r/w4R2Ad";
+    for (const key of ["alignLeft", "hideTitle", "transparentBackground", "dynamicHeight"]) {
+      url.searchParams.delete(key);
+    }
+    return url.toString();
+  }
+
+  return { buildEmbedUrl, buildFullFormUrl, verifiedShapeSlug };
 });
