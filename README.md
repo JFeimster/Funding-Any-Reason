@@ -83,3 +83,7 @@ The original root widget remains unchanged. New flagship homepage: `/explore/`; 
 ## Batch 02 — Funding discovery and visual refinement
 
 /options/ provides eight educational funding inquiry categories with filtering and links to the canonical /apply/ route. See [funding options contract](docs/FUNDING_OPTIONS.md). Homepage uses approved Capital Signal cover art and compact proportions. Branded application has reduced CSS fallback height; actual Tally dynamic resize remains a separate validation item. Original root and standalone embed remain unchanged.
+
+## Batch 02.1 — Campaign and application UX
+
+Flagship film now occupies the /explore/ hero; primary CTA opens /apply/. Funding discovery uses approved Capital Signal cover as an interim hero. See [application UX notes](docs/APPLICATION_UX.md) for resize diagnostics and theme limitations.

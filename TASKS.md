@@ -65,3 +65,10 @@ Do not enable CRM dispatch, create new production applications, or change live f
 - [ ] Batch 05: SEO and analytics.
 - [ ] Batch 06: integrated validation.
 - [ ] Batch 07: final production optimization.
+
+## Batch 02.1
+
+- [x] Source: hero commercial, conversion CTA, credibility section, two-column funding options hero and branded form composition.
+- [ ] Verify deployment, regression suite and live browser rendering.
+- [ ] Capture actual Tally height messages across all steps before changing the guarded protocol. No live submission.
+- [ ] Evaluate isolated custom-domain theme separately; preserve Wix theme.
