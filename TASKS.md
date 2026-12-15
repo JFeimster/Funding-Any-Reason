@@ -58,7 +58,8 @@ Do not enable CRM dispatch, create new production applications, or change live f
 
 - [x] Batch 01 source: shared Capital Signal design, flagship /explore/, branded /apply/, preserved /embed/, route foundations and knowledge files.
 - [ ] Batch 01: verify CI, deployed routes, real Tally, cross-origin frame and partner compatibility; cut over root only after acceptance.
-- [ ] Batch 02: funding options.
+- [x] Batch 02 source: funding options, filters, purpose navigation and Batch 01.1 visual refinements.
+- [ ] Batch 02: verify production rendering and full regression workflow; actual Tally resize remains pending.
 - [ ] Batch 03: partner distribution.
 - [ ] Batch 04: media integration.
 - [ ] Batch 05: SEO and analytics.

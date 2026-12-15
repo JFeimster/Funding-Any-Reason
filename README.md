@@ -79,3 +79,7 @@ Both videos were published December 15, 2026. Keep video masters, voiceover audi
 ## Capital Signal microsite — Batch 01 staged foundation
 
 The original root widget remains unchanged. New flagship homepage: `/explore/`; branded application: `/apply/`; standalone original widget: `/embed/`; introductory routes: `/options/`, `/partners/`. All use the same Tally intake. See [routing contract](docs/ROUTING_CONTRACT.md), [design system](docs/DESIGN_SYSTEM.md) and [asset manifest](docs/ASSET_MANIFEST.md). Root cutover requires verified compatibility; no second project or form. Run `node --test tests/*.test.cjs`.
+
+## Batch 02 — Funding discovery and visual refinement
+
+/options/ provides eight educational funding inquiry categories with filtering and links to the canonical /apply/ route. See [funding options contract](docs/FUNDING_OPTIONS.md). Homepage uses approved Capital Signal cover art and compact proportions. Branded application has reduced CSS fallback height; actual Tally dynamic resize remains a separate validation item. Original root and standalone embed remain unchanged.

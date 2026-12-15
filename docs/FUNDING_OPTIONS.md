@@ -1,0 +1,3 @@
+# Funding discovery
+
+Source: https://github.com/JFeimster/moonshine-capital-portal/blob/df15ff8fdea650fbe557c117843c984df37beb5f/data/funding/funding-product-families.registry.json. Six public-visibility family records remain draft; publish general educational summaries only, not qualification thresholds, rates, speed claims, internal provider terms or alternate application links. Personal and other are existing campaign inquiry purposes. data/funding-options.json is a presentation projection, not an authoritative product registry. All CTAs use the original Tally application. Filters and anchors are presentation-only. Reconcile future edits with canonical source.

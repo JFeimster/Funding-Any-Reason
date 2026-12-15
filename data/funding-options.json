@@ -1,0 +1,74 @@
+{
+  "source": {
+    "repository": "JFeimster/moonshine-capital-portal",
+    "commit": "df15ff8fdea650fbe557c117843c984df37beb5f",
+    "path": "data/funding/funding-product-families.registry.json",
+    "status": "Draft public-family taxonomy; educational summary only. Personal and other are inquiry purposes."
+  },
+  "entries": [
+    {
+      "id": "working-capital",
+      "category": "Business",
+      "title": "Working capital & term financing",
+      "uses": "Payroll, inventory, operating expenses and planned expansion.",
+      "considerations": "Compare repayment frequency, total cost and cash-flow impact.",
+      "sourceFamily": "working-capital"
+    },
+    {
+      "id": "business-line-access",
+      "category": "Business",
+      "title": "Business line of credit",
+      "uses": "Recurring expenses, seasonal gaps and flexible access to funds.",
+      "considerations": "Ask about draw limits, fees and repayment requirements.",
+      "sourceFamily": "business-line-access"
+    },
+    {
+      "id": "startup-credit-leverage",
+      "category": "Startup",
+      "title": "Startup funding",
+      "uses": "New ventures, initial inventory and franchise exploration.",
+      "considerations": "Personal credit and evidence of repayment capacity may matter.",
+      "sourceFamily": "startup-credit-leverage"
+    },
+    {
+      "id": "equipment-finance",
+      "category": "Equipment",
+      "title": "Equipment financing",
+      "uses": "Machinery, vehicles and business equipment.",
+      "considerations": "Compare financing against leasing, asset security and total cost.",
+      "sourceFamily": "equipment-finance"
+    },
+    {
+      "id": "real-estate-capital",
+      "category": "Real estate",
+      "title": "Real estate capital",
+      "uses": "Commercial property, rental investments, renovation and development.",
+      "considerations": "Property value, income, project costs and exit strategy may matter.",
+      "sourceFamily": "real-estate-capital"
+    },
+    {
+      "id": "marketplace-capital",
+      "category": "E-commerce",
+      "title": "E-commerce & marketplace funding",
+      "uses": "Inventory, advertising and marketplace growth.",
+      "considerations": "Review sales history, repayment structure and cash-flow impact.",
+      "sourceFamily": "marketplace-capital"
+    },
+    {
+      "id": "personal",
+      "category": "Personal",
+      "title": "Personal funding inquiries",
+      "uses": "Major personal expenses or unexpected needs.",
+      "considerations": "Ask about total borrowing cost, repayment obligations and affordability.",
+      "sourceFamily": null
+    },
+    {
+      "id": "other",
+      "category": "Other",
+      "title": "Other funding inquiries",
+      "uses": "A goal that does not fit the categories above.",
+      "considerations": "Describe your situation in the existing funding request.",
+      "sourceFamily": null
+    }
+  ]
+}

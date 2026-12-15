@@ -15,6 +15,13 @@
       "sha256": "cb9def6643a5ed6ce2be21c838ab88c92ccaf3b36b0bb2e7c4bf5fb6fce34740",
       "gitBlob": "516863b959a01d198b126fa0f371da55c27df81a",
       "bytes": 123104
+    },
+    {
+      "path": "cover-reference.webp",
+      "source": "assets/cover-reference.webp",
+      "sha256": "605ccdabd1cb4fbaa240744508cff8064d4201ab0851f9db36edab79b1ec3707",
+      "gitBlob": "ba2114b0106a001279903f059a365968d71c6244",
+      "bytes": 54654
     }
   ]
 }
