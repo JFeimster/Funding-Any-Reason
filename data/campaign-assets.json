@@ -12,7 +12,7 @@
       "durationSeconds": 45,
       "format": "16:9",
       "placements": [
-        "/explore/",
+        "/",
         "/partners/"
       ]
     },
@@ -25,7 +25,7 @@
       "durationSeconds": 45,
       "format": "9:16",
       "placements": [
-        "/explore/",
+        "/",
         "/partners/"
       ]
     },
@@ -59,7 +59,7 @@
       "type": "image",
       "path": "/assets/capital-signal/cover-reference.webp",
       "placements": [
-        "/explore/"
+        "/"
       ]
     }
   ],

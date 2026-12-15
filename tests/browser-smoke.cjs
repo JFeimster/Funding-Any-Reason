@@ -77,7 +77,27 @@ const server = createServer((request, response) => {
     assert.equal(await frame.getAttribute('title'), 'Funding for ANY Reason application form');
 
     await page.goto(base + '/');
-    assert.equal(await page.locator('.skip-link').innerText(), 'Skip to application form');
+    assert.ok(await page.locator('#play-video').count());
+    await page.goto(base + '/?referral_code=' + slug + '&utm_source=News&email=private');
+    await page.waitForURL('**/embed/**');
+    const legacy = new URL(page.url());
+    assert.equal(legacy.searchParams.get('referral_code'),slug);
+    assert.equal(legacy.searchParams.has('email'),false);
+    await page.waitForFunction(() => document.querySelector('#funding-tally-form')?.dataset.resizeState === 'dynamic');
+    await page.goto(base + '/?utm_source=News&referral_code=invalid');
+    assert.ok(await page.locator('#play-video').count());
+    const parent = await context.newPage();
+    await parent.goto('http://localhost:'+server.address().port+'/options/');
+    await parent.evaluate(url=>{const f=document.createElement('iframe');f.id='legacy-frame';f.src=url;document.body.appendChild(f)},base+'/?utm_source=Frame&email=private');
+    const child=parent.frameLocator('#legacy-frame');
+    await child.locator('#funding-tally-form[data-resize-state="dynamic"]').waitFor();
+    const nested=new URL(await child.locator('#funding-tally-form').getAttribute('src'));
+    assert.equal(nested.searchParams.get('utm_source'),'Frame');assert.equal(nested.searchParams.has('email'),false);
+    await parent.close();
+    await page.goto(base+'/options/?referral_code='+slug);
+    await page.locator('nav[aria-label="Main navigation"] a').first().click();
+    await page.waitForURL('**/explore/**');
+    assert.ok(await page.locator('#play-video').count());
 
     await page.goto(base + '/options/');
     await page.locator('[data-filter="Business"]').click();

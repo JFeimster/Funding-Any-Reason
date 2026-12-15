@@ -27,3 +27,7 @@ Acceptance date: December 15, 2026. Baseline: `f797ab7a96d0ad981a70c273b3f0cecbd
 - [x] Commit `f6c2d391d096d852bd9d39a3529014e6d003d80c` pushed to `main`. Existing GitHub Actions run #17 succeeded. Existing Vercel project deployment `dpl_8MNVDfkrpZtxtfiQAMq7k1cKdjTp` is `READY`; production routes, sitemap and robots returned HTTP 200 after deployment.
 
 No application was submitted. No Tally configuration, PCC records, partner identity, destination contracts, intake infrastructure, database, deployment project, or analytics service was changed. Existing rollback deployment remains available through Vercel history.
+
+## Batch 07.1 — Root migration
+
+Batch 07 evidence above describes the previous release, not the new root. Baseline 74a1283fa095912dfe5e5d183cf98a9655a2db9c. New compatibility checks cover ordinary root, valid-shaped tracked root, invalid claims, cross-origin framed root, and the canonical alias with simulated Tally. Actual post-cutover live Tally/redirect behavior is separate from regression checks. The previously accepted canonical embed runtime and attribution sanitizer are unchanged. No external resolver called and no application submitted.

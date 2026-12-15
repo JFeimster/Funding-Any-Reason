@@ -113,3 +113,9 @@ Do not enable CRM dispatch, create new production applications, or change live f
 - [x] Commit `f6c2d391d096d852bd9d39a3529014e6d003d80c` on `main`; existing GitHub Actions run #17 succeeded; Vercel deployment `dpl_8MNVDfkrpZtxtfiQAMq7k1cKdjTp` is `READY`; all production routes and sitemap/robots returned HTTP 200.
 
 No live application was submitted. No external records, form settings, analytics service, partner identity, deployment, or intake infrastructure changed.
+
+## Batch 07.1 — Root migration
+
+- [x] Promote campaign to root, preserve canonical homepage alias and sanitized legacy application routing; update metadata, sitemap, navigation and regression tests.
+- [ ] Confirm CI and production deployment for this release.
+- [ ] Live root cutover browser check and real third-party legacy link verification; do not increment production redirect counters or submit applications.

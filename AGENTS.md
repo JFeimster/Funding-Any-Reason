@@ -28,4 +28,4 @@ Complete only the authorized development batch.
 
 ## Microsite invariants
 
-Preserve existing root widget until tested cutover; use /explore/ for campaign during transition, /apply/ for branded application, /embed/ for standalone widget. Reuse attribution.js, embed-resize.js and Tally w4R2Ad. Follow docs/DESIGN_SYSTEM.md and docs/ROUTING_CONTRACT.md. Never submit a live application in testing.
+Use / for campaign, /explore/ for the canonical homepage alias, /apply/ for branded application, /embed/ for compact application. Preserve legacy root routing for framed and valid-shaped tracked traffic. Reuse attribution.js, embed-resize.js and Tally w4R2Ad. Follow docs/DESIGN_SYSTEM.md and docs/ROUTING_CONTRACT.md. Never submit a live application in testing.

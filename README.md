@@ -29,7 +29,7 @@ Direct visitors can also use the widget without a referral. This repository owns
 
 ## Repository layout
 
-- `index.html` — responsive static wrapper, iframe and full-screen form fallback.
+- `index.html` — flagship campaign homepage; legacy framed and tracked root traffic routes to `/embed/`.
 - `attribution.js` — shared browser-safe embed and full-form URL builders.
 - `tests/attribution.test.cjs` — Node regression tests.
 - `.github/workflows/verify-attribution.yml` — scoped attribution CI.
@@ -74,7 +74,7 @@ See [TASKS.md](./TASKS.md) for widget-owned work. Shared phases, backend accepta
 - [Publishing metadata and asset locations](marketing/youtube-metadata.md).
 - [Timed Short captions](marketing/captions/short-v02.srt).
 
-Both videos were published December 15, 2026. Keep video masters, voiceover audio, raw captures and private intake records in the local production archive, not this static deployment repository. Public traffic should use the live widget; partner traffic uses approved tracked links. Publication is user-confirmed; independent playback and live caption QA remain outstanding.
+Both videos were published December 15, 2026. Keep video masters, voiceover audio, raw captures and private intake records in the local production archive, not this static deployment repository. Public marketing traffic should use the root homepage; partner traffic uses approved tracked links. Publication is user-confirmed; independent playback and live caption QA remain outstanding.
 
 ## Capital Signal microsite — Batch 01 staged foundation
 
@@ -103,3 +103,7 @@ Marketing sitemap and per-page social metadata, WebPage structured data and loca
 ## Batch 06
 
 See [production readiness](docs/PRODUCTION_READINESS.md). Existing CI runs unit and mocked browser tests on all pushes to main. Live cutover and Tally acceptance remain gated.
+
+## Batch 07.1 — Root homepage migration
+
+The root now serves the existing campaign. `/explore/` remains a full homepage alias with root canonical metadata. Framed root/index visits and valid-shaped tracked root visits navigate to `/embed/` with only sanitized attribution. The compact widget, Tally runtime and form remain unchanged. Navigation for tracked marketing visitors uses the alias to avoid unintended application routing. See docs/ROUTING_CONTRACT.md.
