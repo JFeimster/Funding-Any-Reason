@@ -75,3 +75,7 @@ See [TASKS.md](./TASKS.md) for widget-owned work. Shared phases, backend accepta
 - [Timed Short captions](marketing/captions/short-v02.srt).
 
 Both videos were published December 15, 2026. Keep video masters, voiceover audio, raw captures and private intake records in the local production archive, not this static deployment repository. Public traffic should use the live widget; partner traffic uses approved tracked links. Publication is user-confirmed; independent playback and live caption QA remain outstanding.
+
+## Capital Signal microsite — Batch 01 staged foundation
+
+The original root widget remains unchanged. New flagship homepage: `/explore/`; branded application: `/apply/`; standalone original widget: `/embed/`; introductory routes: `/options/`, `/partners/`. All use the same Tally intake. See [routing contract](docs/ROUTING_CONTRACT.md), [design system](docs/DESIGN_SYSTEM.md) and [asset manifest](docs/ASSET_MANIFEST.md). Root cutover requires verified compatibility; no second project or form. Run `node --test tests/*.test.cjs`.

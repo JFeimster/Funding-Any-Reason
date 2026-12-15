@@ -1,0 +1,20 @@
+{
+  "sourceRepository": "JFeimster/capital-signal-template-engine",
+  "sourceCommit": "f776a950b19ed591aafd786ff6ad1aae6f6dccd7",
+  "assets": [
+    {
+      "path": "icon.webp",
+      "source": "assets/icon.webp",
+      "sha256": "49e38ed645467f5a70213e574ecd395a23b4120daeca77cc49cecb9a289533bb",
+      "gitBlob": "a3a5dbdd5bbf1e7ad61be2a0c8af40a77f9e492f",
+      "bytes": 80988
+    },
+    {
+      "path": "lockup.webp",
+      "source": "assets/lockup.webp",
+      "sha256": "cb9def6643a5ed6ce2be21c838ab88c92ccaf3b36b0bb2e7c4bf5fb6fce34740",
+      "gitBlob": "516863b959a01d198b126fa0f371da55c27df81a",
+      "bytes": 123104
+    }
+  ]
+}

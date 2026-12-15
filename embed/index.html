@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funding for ANY Reason | Moonshine Capital</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(8px, 2vw, 20px); background: #f6f5f2; color: #151515; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    main { max-width: 780px; margin: 0 auto; background: white; border: 1px solid #e3e1dc; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 24px rgba(0,0,0,.06); }
+    header { padding: 12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; background: #111; color: #fff; }
+    .identity { display:flex; align-items:center; gap:10px; min-width:0; }
+    .identity img { width:36px; height:36px; object-fit:contain; border-radius:6px; }
+    h1 { font-size: clamp(1rem, 2.4vw, 1.35rem); line-height: 1.2; margin: 0; }
+    header p { font-size: .82rem; margin: 3px 0 0; color: #dedede; }
+    header a { display:inline-flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid #f58023; color:#ffb16e; border-radius:6px; font-weight:700; font-size:.85rem; text-decoration:none; }
+    a:focus-visible { outline:3px solid #f58023; outline-offset:3px; }
+    iframe { display:block; width:100%; height:clamp(320px, 64dvh, 640px); border:0; background:#fff; }
+    footer { padding:10px 16px; border-top:1px solid #e9e7e3; font-size:.8rem; color:#555; }
+    footer p { margin:0; }
+    footer a { color:#9a4100; }
+    @media (max-width:600px) {
+      body { padding:0; background:white; }
+      main { border:0; border-radius:0; box-shadow:none; }
+      header { padding:8px 12px; }
+      header p { display:none; }
+      header a { padding:6px 10px; }
+      .identity img { width:30px; height:30px; }
+      iframe { height:clamp(300px, 67dvh, 560px); }
+    }
+    @media (max-width:360px) {
+      header { gap:4px 8px; }
+      .identity { gap:6px; }
+      header a { font-size:.78rem; }
+    }
+  </style>
+  <meta name="robots" content="noindex,follow">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="identity"><img src="/assets/branding/funding-any-reason-icon.png" width="36" height="36" alt=""><div><h1>Funding for ANY Reason</h1><p>Complete your funding request.</p></div></div>
+      <a id="open-full-form" href="https://tally.so/r/w4R2Ad" target="_blank" rel="noopener noreferrer">Full-screen form ↗</a>
+    </header>
+    <iframe id="funding-tally-form" src="about:blank" loading="eager"
+      title="Funding for ANY Reason application form"
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <footer><p>Having trouble with the embedded form? <a id="footer-full-form" href="https://tally.so/r/w4R2Ad" target="_blank" rel="noopener noreferrer">Open it in a new tab</a>.</p></footer>
+  </main>
+  <!-- Do not include Tally's automatic embed loader: it auto-forwards arbitrary page query parameters. -->
+  <script src="/attribution.js"></script>
+  <script src="/embed-resize.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var frame = document.getElementById("funding-tally-form");
+      var open = document.getElementById("open-full-form");
+      if (!window.FundingAttribution || !frame || !open) return;
+      var url = window.FundingAttribution.buildEmbedUrl(window.location.href);
+      var full = window.FundingAttribution.buildFullFormUrl(window.location.href);
+      open.href = full;
+      document.getElementById("footer-full-form").href = full;
+      if (window.FundingEmbedResize) window.addEventListener("message", function (event) {
+        var height = window.FundingEmbedResize.readHeight(event, frame.contentWindow, "w4R2Ad");
+        if (height !== null) frame.style.height = height + "px";
+      });
+      frame.src = url;
+    })();
+  </script>
+</body>
+</html>

@@ -53,3 +53,14 @@ The original test record was corrected administratively after backend fixes. No 
 Phase 5 (request-safe HubSpot synchronization), canonical lead persistence, server-side partner verification and shared reporting aggregation are owned by the portal/PCC, not this widget. Track them in the [master checklist](https://github.com/JFeimster/moonshine-capital-portal/blob/main/TASKS.md).
 
 Do not enable CRM dispatch, create new production applications, or change live form/webhook configuration as part of a widget-only patch. Mark tasks complete only with evidence.
+
+## Microsite roadmap
+
+- [x] Batch 01 source: shared Capital Signal design, flagship /explore/, branded /apply/, preserved /embed/, route foundations and knowledge files.
+- [ ] Batch 01: verify CI, deployed routes, real Tally, cross-origin frame and partner compatibility; cut over root only after acceptance.
+- [ ] Batch 02: funding options.
+- [ ] Batch 03: partner distribution.
+- [ ] Batch 04: media integration.
+- [ ] Batch 05: SEO and analytics.
+- [ ] Batch 06: integrated validation.
+- [ ] Batch 07: final production optimization.

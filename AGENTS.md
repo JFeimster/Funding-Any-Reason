@@ -25,3 +25,7 @@ Do not perform unauthorized external changes, live application submissions, CRM 
 If an unexpected failure occurs, diagnose the failure and report the blocker rather than introducing unnecessary workarounds.
 
 Complete only the authorized development batch.
+
+## Microsite invariants
+
+Preserve existing root widget until tested cutover; use /explore/ for campaign during transition, /apply/ for branded application, /embed/ for standalone widget. Reuse attribution.js, embed-resize.js and Tally w4R2Ad. Follow docs/DESIGN_SYSTEM.md and docs/ROUTING_CONTRACT.md. Never submit a live application in testing.

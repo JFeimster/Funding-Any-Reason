@@ -1,0 +1,3 @@
+# Capital Signal
+
+Canonical source: https://github.com/JFeimster/capital-signal-template-engine/tree/f776a950b19ed591aafd786ff6ad1aae6f6dccd7. Use near black #050505, carbon #111111, Signal Green #00FF66, white #FFFFFF and muted gray #A0A0A0. Heavy geometric sans-serif, high contrast, editorial typography, square modular cards, restrained technical decoration. Exact brand font not identified; use system Arial. Approved jester and lockup are imported unchanged. On white use dark green #007A36. Preserve keyboard focus, reduced motion and legible mobile controls. Keep the existing campaign artwork and videos. See assets/capital-signal/asset-manifest.json.
