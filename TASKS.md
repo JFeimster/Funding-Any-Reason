@@ -90,3 +90,9 @@ Do not enable CRM dispatch, create new production applications, or change live f
 - [ ] Verify deployed metadata and CI.
 - [ ] Confirm existing Vercel analytics enablement, usage budget and privacy configuration before connecting events to a provider.
 - [ ] Validate real form start signal and canonical reporting reconciliation; no live submissions.
+
+## Batch 06
+
+- [x] Expand CI coverage, add mocked browser regression checks, narrow viewport safeguards and no-JS fallback.
+- [ ] Verify workflow and production release.
+- [ ] Actual Tally resize, partner-specific third-party embed, analytics enablement and root cutover remain open.

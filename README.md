@@ -99,3 +99,7 @@ Page-specific canonical artwork, eight category icons, partner media library and
 ## Batch 05 — SEO and measurement
 
 Marketing sitemap and per-page social metadata, WebPage structured data and local-only allowlisted browser measurement events. See [measurement contract](docs/MEASUREMENT_CONTRACT.md). No provider collection activated; root widget remains unchanged.
+
+## Batch 06
+
+See [production readiness](docs/PRODUCTION_READINESS.md). Existing CI runs unit and mocked browser tests on all pushes to main. Live cutover and Tally acceptance remain gated.

@@ -1,18 +1,8 @@
 name: Verify widget attribution
 on:
   pull_request:
-    paths:
-      - 'index.html'
-      - 'attribution.js'
-      - 'tests/**'
-      - '.github/workflows/verify-attribution.yml'
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'attribution.js'
-      - 'tests/**'
-      - '.github/workflows/verify-attribution.yml'
 permissions:
   contents: read
 jobs:
@@ -24,3 +14,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/*.test.cjs
+      - name: Browser regression checks
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+          node tests/browser-smoke.cjs
