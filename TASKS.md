@@ -72,3 +72,8 @@ Do not enable CRM dispatch, create new production applications, or change live f
 - [ ] Verify deployment, regression suite and live browser rendering.
 - [ ] Capture actual Tally height messages across all steps before changing the guarded protocol. No live submission.
 - [ ] Evaluate isolated custom-domain theme separately; preserve Wix theme.
+
+## Batch 03
+
+- [x] Partner page, PCC links, generic embed copy and campaign assets.
+- [ ] Verify production rendering, authenticated Link Studio flow and approved partner-specific embed distribution before broad rollout.

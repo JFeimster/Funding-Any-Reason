@@ -87,3 +87,7 @@ The original root widget remains unchanged. New flagship homepage: `/explore/`; 
 ## Batch 02.1 — Campaign and application UX
 
 Flagship film now occupies the /explore/ hero; primary CTA opens /apply/. Funding discovery uses approved Capital Signal cover as an interim hero. See [application UX notes](docs/APPLICATION_UX.md) for resize diagnostics and theme limitations.
+
+## Batch 03 — Partner acquisition
+
+/partners/ connects to existing PCC enrollment and Link Studio, shares campaign media and supplies a generic embed example. See [embed guide](docs/EMBED_GUIDE.md). No new partner registry or signup form.
