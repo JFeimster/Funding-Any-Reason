@@ -1,0 +1,74 @@
+[
+  {
+    "id": "working-capital",
+    "source": "neon_working_capital_warehouse.png",
+    "file": "working-capital.webp",
+    "width": 959,
+    "height": 540,
+    "bytes": 109534,
+    "sha256": "f4043b21a6818785a3b26401f3154e56c897aaabe61fd47aaa29b10c827040d7"
+  },
+  {
+    "id": "business-line-access",
+    "source": "restaurant_growth_powered_by_confidence.png",
+    "file": "business-line-access.webp",
+    "width": 959,
+    "height": 540,
+    "bytes": 132490,
+    "sha256": "2e58cdc2845bfc5cb6925d9c120095240ba732bf60584db5555d38d0a5d37d46"
+  },
+  {
+    "id": "startup-credit-leverage",
+    "source": "startup_funding_innovation_lab.png",
+    "file": "startup-credit-leverage.webp",
+    "width": 959,
+    "height": 540,
+    "bytes": 133600,
+    "sha256": "493cd12d0c2aee245e86d755c8de339655c2edd4824ab2b873994c81988ce6ab"
+  },
+  {
+    "id": "equipment-finance",
+    "source": "equipment_financing_tools_trucks_machinery.png",
+    "file": "equipment-finance.webp",
+    "width": 959,
+    "height": 540,
+    "bytes": 143562,
+    "sha256": "6f7f8ca1020c966a539e763b61dfa5cbbf5879de2ae0d3faa263475f72fb72a3"
+  },
+  {
+    "id": "real-estate-capital",
+    "source": "real_estate_capital_visionary.png",
+    "file": "real-estate-capital.webp",
+    "width": 959,
+    "height": 540,
+    "bytes": 111386,
+    "sha256": "b7afb83cf03b52a86d91dac73fd17132af85e23329f3b1740e39ada6b480a387"
+  },
+  {
+    "id": "marketplace-capital",
+    "source": "e_commerce_funding_fulfillment_studio.png",
+    "file": "marketplace-capital.webp",
+    "width": 959,
+    "height": 540,
+    "bytes": 122968,
+    "sha256": "3a0a823c1185b318aa7ef7a2fa1ebb557ad0c6f1803640bd35711b16fc8f9f8d"
+  },
+  {
+    "id": "personal",
+    "source": "personal_funding_life_s_next_steps.png",
+    "file": "personal.webp",
+    "width": 959,
+    "height": 540,
+    "bytes": 121456,
+    "sha256": "9a71bfc5e7bea8e8cf9c3212ee5ba207960d374cec415e714cc573155bfd82bd"
+  },
+  {
+    "id": "other",
+    "source": "beyond_the_standard_opportunity_in_motion.png",
+    "file": "other.webp",
+    "width": 959,
+    "height": 540,
+    "bytes": 148228,
+    "sha256": "75dbb3b9b7106b545c0e3dcc1862280ec23f1907a045d39f867388c8272a2d04"
+  }
+]
