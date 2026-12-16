@@ -138,3 +138,10 @@ No live application was submitted. No external records, form settings, analytics
 - [x] Add image-led homepage/alias and Options cards, partner gallery and actual eight-image ZIP.
 - [x] Update existing campaign registry, responsive CSS and automated tests.
 - [ ] Confirm CI and production deployment; independently measure live browser performance and accessibility after release.
+
+## Batch 08.2C
+
+- [x] Inspect previous CI: 45 unit tests passed, including exact ZIP bytes and CRC; browser regression failed at premature/failed image decode. All eight WebP headers and dimensions are structurally valid; actual decode failure cause not conclusively established.
+- [x] Improve existing partner gallery with quickstart, previews, category-specific captions and copy controls, retaining original downloads and PCC links.
+- [x] Strengthen browser checks to await actual image load before decode with route/asset diagnostics, verify all nine downloaded files byte-for-byte, exercise clipboard.
+- [ ] Verify revised CI and production; authenticated live Link Studio access and live browser acceptance remain separate.

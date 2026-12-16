@@ -71,7 +71,11 @@ const server = createServer((request, response) => {
         const cards=page.locator(selector);assert.equal(await cards.count(),8,route);
         for(const card of await cards.all()){
           const image=card.locator('img.funding-art');await image.scrollIntoViewIfNeeded();
-          await image.evaluate(el=>el.decode());
+          // Lazy image loading may not have started when scrollIntoView resolves.
+          // Wait for the actual element to finish loading before decoding; do not skip decoding failures.
+          const imagePath=await image.getAttribute('src');
+          await page.waitForFunction(src=>Array.from(document.images).some(el=>el.getAttribute('src')===src&&el.complete&&el.naturalWidth>0),imagePath,{timeout:15000}).catch(error=>{throw Error(route+' '+width+' '+imagePath+' did not load: '+error.message);});
+          await image.evaluate(el=>el.decode()).catch(error=>{throw Error(route+' '+width+' '+imagePath+' decode failed: '+error.message);});
           assert.equal(await image.evaluate(el=>el.naturalWidth),959);
           assert.equal(await image.evaluate(el=>el.naturalHeight),540);
           assert.equal(await image.getAttribute('loading'),'lazy');
@@ -81,7 +85,13 @@ const server = createServer((request, response) => {
       }
     }
     await page.goto(base+'/partners/');
-    const download=page.waitForEvent('download');await page.locator('#category-artwork a[download]').first().click();assert.equal((await download).suggestedFilename(),'funding-category-collection.zip');
+    const downloads=page.locator('#category-artwork a[download]');assert.equal(await downloads.count(),9);
+    for(const link of await downloads.all()){
+      const expected=(await link.getAttribute('href')).split('/').pop();const pending=page.waitForEvent('download');await link.click();const item=await pending;assert.equal(item.suggestedFilename(),expected);assert.equal(await item.failure(),null);assert.deepEqual(fs.readFileSync(await item.path()),fs.readFileSync(path.join(root,'assets/funding-category',expected)));
+    }
+    await context.grantPermissions(['clipboard-read','clipboard-write']);
+    const first=page.locator('.category-download-card').first();await first.locator('summary').click();await first.locator('[data-copy-caption]').click();assert.ok((await first.locator('.caption-status').innerText()).includes('Caption copied'));assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),await first.locator('textarea').inputValue());
+    assert.ok((await first.locator('textarea').inputValue()).includes('[YOUR TRACKED FUNDING LINK]'));
     const slug = 'p-' + 'a'.repeat(32);
     await page.goto(base + '/explore/?ref=' + slug + '&utm_source=News&email=private');
     const category=new URL(await page.locator('[data-anchor="marketplace-capital"]').getAttribute('href'));assert.equal(category.hash,'#marketplace-capital');assert.equal(category.searchParams.get('referral_code'),slug);assert.equal(category.searchParams.has('email'),false);
