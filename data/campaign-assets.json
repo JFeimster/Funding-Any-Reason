@@ -74,6 +74,159 @@
       "placements": [
         "/"
       ]
+    },
+    {
+      "id": "category-working-capital",
+      "type": "image",
+      "title": "Working Capital",
+      "path": "/assets/funding-category/working-capital.webp",
+      "categoryId": "working-capital",
+      "width": 959,
+      "height": 540,
+      "bytes": 109534,
+      "sha256": "f4043b21a6818785a3b26401f3154e56c897aaabe61fd47aaa29b10c827040d7",
+      "version": 1,
+      "placements": [
+        "/",
+        "/explore/",
+        "/options/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "category-business-line-access",
+      "type": "image",
+      "title": "Business Line of Credit",
+      "path": "/assets/funding-category/business-line-access.webp",
+      "categoryId": "business-line-access",
+      "width": 959,
+      "height": 540,
+      "bytes": 132490,
+      "sha256": "2e58cdc2845bfc5cb6925d9c120095240ba732bf60584db5555d38d0a5d37d46",
+      "version": 2,
+      "placements": [
+        "/",
+        "/explore/",
+        "/options/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "category-startup-credit-leverage",
+      "type": "image",
+      "title": "Startup Funding",
+      "path": "/assets/funding-category/startup-credit-leverage.webp",
+      "categoryId": "startup-credit-leverage",
+      "width": 959,
+      "height": 540,
+      "bytes": 133600,
+      "sha256": "493cd12d0c2aee245e86d755c8de339655c2edd4824ab2b873994c81988ce6ab",
+      "version": 2,
+      "placements": [
+        "/",
+        "/explore/",
+        "/options/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "category-equipment-finance",
+      "type": "image",
+      "title": "Equipment Financing",
+      "path": "/assets/funding-category/equipment-finance.webp",
+      "categoryId": "equipment-finance",
+      "width": 959,
+      "height": 540,
+      "bytes": 143562,
+      "sha256": "6f7f8ca1020c966a539e763b61dfa5cbbf5879de2ae0d3faa263475f72fb72a3",
+      "version": 2,
+      "placements": [
+        "/",
+        "/explore/",
+        "/options/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "category-real-estate-capital",
+      "type": "image",
+      "title": "Real Estate Capital",
+      "path": "/assets/funding-category/real-estate-capital.webp",
+      "categoryId": "real-estate-capital",
+      "width": 959,
+      "height": 540,
+      "bytes": 111386,
+      "sha256": "b7afb83cf03b52a86d91dac73fd17132af85e23329f3b1740e39ada6b480a387",
+      "version": 2,
+      "placements": [
+        "/",
+        "/explore/",
+        "/options/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "category-marketplace-capital",
+      "type": "image",
+      "title": "E-Commerce Funding",
+      "path": "/assets/funding-category/marketplace-capital.webp",
+      "categoryId": "marketplace-capital",
+      "width": 959,
+      "height": 540,
+      "bytes": 122968,
+      "sha256": "3a0a823c1185b318aa7ef7a2fa1ebb557ad0c6f1803640bd35711b16fc8f9f8d",
+      "version": 2,
+      "placements": [
+        "/",
+        "/explore/",
+        "/options/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "category-personal",
+      "type": "image",
+      "title": "Personal Funding",
+      "path": "/assets/funding-category/personal.webp",
+      "categoryId": "personal",
+      "width": 959,
+      "height": 540,
+      "bytes": 121456,
+      "sha256": "9a71bfc5e7bea8e8cf9c3212ee5ba207960d374cec415e714cc573155bfd82bd",
+      "version": 2,
+      "placements": [
+        "/",
+        "/explore/",
+        "/options/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "category-other",
+      "type": "image",
+      "title": "Other Funding",
+      "path": "/assets/funding-category/other.webp",
+      "categoryId": "other",
+      "width": 959,
+      "height": 540,
+      "bytes": 148228,
+      "sha256": "75dbb3b9b7106b545c0e3dcc1862280ec23f1907a045d39f867388c8272a2d04",
+      "version": 2,
+      "placements": [
+        "/",
+        "/explore/",
+        "/options/",
+        "/partners/"
+      ]
+    },
+    {
+      "id": "funding-category-collection",
+      "type": "archive",
+      "path": "/assets/funding-category/funding-category-collection.zip",
+      "placements": [
+        "/partners/"
+      ],
+      "note": "Eight web-ready graphics; source PNG masters and Version 1 remain in owner archive."
     }
   ],
   "copySources": [

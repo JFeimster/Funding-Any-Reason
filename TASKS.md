@@ -131,3 +131,10 @@ No live application was submitted. No external records, form settings, analytics
 - [x] Correct hero, alias and partner video thumbnail using published matching artwork stored locally.
 - [x] Remove redundant overlay label; retain play button and original commercial.
 - [ ] Verify new CI and deployment.
+
+## Batch 08.2
+
+- [x] Reuse eight uploaded WebP assets with the existing taxonomy; preserve source provenance.
+- [x] Add image-led homepage/alias and Options cards, partner gallery and actual eight-image ZIP.
+- [x] Update existing campaign registry, responsive CSS and automated tests.
+- [ ] Confirm CI and production deployment; independently measure live browser performance and accessibility after release.

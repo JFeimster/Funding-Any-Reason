@@ -111,3 +111,7 @@ The root now serves the existing campaign. `/explore/` remains a full homepage a
 ## Batch 07.2 — Navigation and conversion copy
 
 Shared marketing navigation: Home, Funding Options, How It Works, Partners, Direct Application; Get Funded opens branded application. FAQ and About are linked in footer. New hero video cozs13CTPzg and original commercial in section 3 both use a local click-to-play facade. New video uses existing Capital Signal artwork pending a verified dedicated thumbnail. Root compatibility and canonical Tally unchanged.
+
+## Batch 08.2 — Funding category artwork
+
+All eight existing taxonomy IDs now have dedicated image-led cards on / and /explore/, full-frame artwork on /options/, and individual WebP downloads plus a collection ZIP on /partners/#category-artwork. The owner-uploaded assets/funding-category/ directory and checksum manifest are reused in place. The selected set uses Working Capital v1 and the seven diversified v2 artworks. Original PNG masters and previous artwork variants remain in the separate owner archive. No additional generated assets, external storage or changes to intake.

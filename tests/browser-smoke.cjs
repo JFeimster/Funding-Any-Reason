@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const contentTypes = {
   '.css': 'text/css', '.html': 'text/html', '.js': 'application/javascript',
   '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml',
-  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'
+  '.webp': 'image/webp', '.zip': 'application/zip', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'
 };
 
 const server = createServer((request, response) => {
@@ -63,8 +63,28 @@ const server = createServer((request, response) => {
       }
     }
 
+    // Validate artwork downloads and decoded images at each breakpoint.
+    for(const width of [320,390,768,1440]){
+      await page.setViewportSize({width,height:900});
+      for(const [route,selector] of [['/','.purpose-art-card'],['/explore/','.purpose-art-card'],['/options/','.option-card'],['/partners/','.category-download-card']]){
+        await page.goto(base+route);
+        const cards=page.locator(selector);assert.equal(await cards.count(),8,route);
+        for(const card of await cards.all()){
+          const image=card.locator('img.funding-art');await image.scrollIntoViewIfNeeded();
+          await image.evaluate(el=>el.decode());
+          assert.equal(await image.evaluate(el=>el.naturalWidth),959);
+          assert.equal(await image.evaluate(el=>el.naturalHeight),540);
+          assert.equal(await image.getAttribute('loading'),'lazy');
+          assert.ok(await image.evaluate(el=>el.getBoundingClientRect().width<=el.parentElement.getBoundingClientRect().width+1));
+        }
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' artwork overflow');
+      }
+    }
+    await page.goto(base+'/partners/');
+    const download=page.waitForEvent('download');await page.locator('#category-artwork a[download]').first().click();assert.equal((await download).suggestedFilename(),'funding-category-collection.zip');
     const slug = 'p-' + 'a'.repeat(32);
     await page.goto(base + '/explore/?ref=' + slug + '&utm_source=News&email=private');
+    const category=new URL(await page.locator('[data-anchor="marketplace-capital"]').getAttribute('href'));assert.equal(category.hash,'#marketplace-capital');assert.equal(category.searchParams.get('referral_code'),slug);assert.equal(category.searchParams.has('email'),false);
     await page.locator('.hero .actions a').first().click();
     assert.equal(new URL(page.url()).pathname, '/apply/');
     const frame = page.locator('#funding-tally-form');
