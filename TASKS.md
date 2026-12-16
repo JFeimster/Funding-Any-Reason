@@ -125,3 +125,9 @@ No live application was submitted. No external records, form settings, analytics
 - [x] Update navigation, hero copy, CTAs, two independent click-to-play videos and supporting static pages.
 - [x] Update sitemap, canonical metadata, route allowlist, local measurement and regression tests.
 - [ ] Confirm CI and production release; independently verify featured video playback/thumbnail and live visual layout.
+
+## Batch 07.2.1
+
+- [x] Correct hero, alias and partner video thumbnail using published matching artwork stored locally.
+- [x] Remove redundant overlay label; retain play button and original commercial.
+- [ ] Verify new CI and deployment.

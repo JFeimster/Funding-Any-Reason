@@ -6,14 +6,15 @@
     {
       "id": "featured",
       "type": "video",
-      "title": "Featured campaign video",
+      "title": "Funding for ANY Reason: How to Apply — Step-by-Step",
       "url": "https://youtu.be/cozs13CTPzg",
-      "thumbnail": "/assets/capital-signal/cover-reference.webp",
+      "thumbnail": "/assets/thumbnails/thumbnail-how-to-apply-v02.jpg",
       "placements": [
         "/",
+        "/explore/",
         "/partners/"
       ],
-      "note": "Existing branded artwork used as a click-to-play facade, not the actual video thumbnail."
+      "note": "Published YouTube thumbnail, visually matched to the owner-supplied artwork; locally stored 1280×720 JPEG."
     },
     {
       "id": "flagship",
