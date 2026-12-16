@@ -5,3 +5,5 @@ The canonical Capital Signal repository remains the source for brand assets; imp
 Archive reviewed: Capital Signal.zip, Brand Profile Pack 05, 07, 08, 10 and Marketing-Templates/4-Conversion 32 and 33. Those are useful creative references but include legacy marks, baked-in CTA text or promotional claims. Do not bulk import; no new generated artwork. The eight category icons are decorative inline SVG UI elements, not replacement brand marks. Dedicated text-free photographic category assets remain a future creative task.
 
 Use approved PCC tracking links and material-relationship disclosure where applicable. No automatic posting, video-master storage, changes to published video metadata or new tracking system. Generic embed remains unattributed.
+
+Batch 07.2: featured video https://youtu.be/cozs13CTPzg in hero uses existing branded cover as a local facade (not a verified video still); original iWW-BG0VmCI commercial in section 3 retains optimized WebP and PNG fallback. Both load YouTube privacy-enhanced player only on click. Partner library includes both and existing Short. No new media generation.

@@ -107,3 +107,7 @@ See [production readiness](docs/PRODUCTION_READINESS.md). Existing CI runs unit 
 ## Batch 07.1 — Root homepage migration
 
 The root now serves the existing campaign. `/explore/` remains a full homepage alias with root canonical metadata. Framed root/index visits and valid-shaped tracked root visits navigate to `/embed/` with only sanitized attribution. The compact widget, Tally runtime and form remain unchanged. Navigation for tracked marketing visitors uses the alias to avoid unintended application routing. See docs/ROUTING_CONTRACT.md.
+
+## Batch 07.2 — Navigation and conversion copy
+
+Shared marketing navigation: Home, Funding Options, How It Works, Partners, Direct Application; Get Funded opens branded application. FAQ and About are linked in footer. New hero video cozs13CTPzg and original commercial in section 3 both use a local click-to-play facade. New video uses existing Capital Signal artwork pending a verified dedicated thumbnail. Root compatibility and canonical Tally unchanged.

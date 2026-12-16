@@ -55,7 +55,7 @@ const server = createServer((request, response) => {
     const page = await context.newPage();
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const route of ['/explore/', '/options/', '/partners/', '/apply/', '/embed/', '/']) {
+      for (const route of ['/explore/', '/options/', '/partners/', '/apply/', '/embed/', '/', '/how-it-works/', '/faq/', '/about/']) {
         const response = await page.goto(base + route);
         assert.equal(response.status(), 200, route);
         assert.ok(await page.locator('h1').count(), route);
@@ -105,6 +105,12 @@ const server = createServer((request, response) => {
     await page.goto(base + '/explore/');
     await page.locator('#play-video').click();
     assert.ok(await page.locator('#video iframe').count());
+    assert.ok((await page.locator('#video iframe').getAttribute('src')).includes('cozs13CTPzg'));
+    await page.locator('#play-commercial').click();
+    assert.ok((await page.locator('#commercial-video iframe').getAttribute('src')).includes('iWW-BG0VmCI'));
+    await page.goto(base+'/faq/?referral_code='+slug+'&utm_source=News&email=private');
+    const direct=new URL(await page.locator('nav[aria-label="Main navigation"] [data-route="/embed/"]').getAttribute('href'));
+    assert.equal(direct.searchParams.get('referral_code'),slug);assert.equal(direct.searchParams.has('email'),false);
     await page.goto(base + '/partners/');
     assert.ok(await page.locator('#embed-code').inputValue());
     console.log('Browser smoke passed; Tally and video are simulated, not live acceptance.');

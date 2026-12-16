@@ -119,3 +119,9 @@ No live application was submitted. No external records, form settings, analytics
 - [x] Promote campaign to root, preserve canonical homepage alias and sanitized legacy application routing; update metadata, sitemap, navigation and regression tests.
 - [ ] Confirm CI and production deployment for this release.
 - [ ] Live root cutover browser check and real third-party legacy link verification; do not increment production redirect counters or submit applications.
+
+## Batch 07.2
+
+- [x] Update navigation, hero copy, CTAs, two independent click-to-play videos and supporting static pages.
+- [x] Update sitemap, canonical metadata, route allowlist, local measurement and regression tests.
+- [ ] Confirm CI and production release; independently verify featured video playback/thumbnail and live visual layout.

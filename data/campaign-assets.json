@@ -4,6 +4,18 @@
   "partnerPolicy": "Use actual PCC-approved tracked link; no fabricated referral identifiers.",
   "items": [
     {
+      "id": "featured",
+      "type": "video",
+      "title": "Featured campaign video",
+      "url": "https://youtu.be/cozs13CTPzg",
+      "thumbnail": "/assets/capital-signal/cover-reference.webp",
+      "placements": [
+        "/",
+        "/partners/"
+      ],
+      "note": "Existing branded artwork used as a click-to-play facade, not the actual video thumbnail."
+    },
+    {
       "id": "flagship",
       "type": "video",
       "title": "Funding for ANY Reason | Explore Your Options",
